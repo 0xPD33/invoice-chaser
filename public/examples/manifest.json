@@ -1,0 +1,65 @@
+[
+  {
+    "filename": "modern-saas.pdf",
+    "label": "Dev studio — 30 days overdue",
+    "badge": "Most common",
+    "expected_extraction": {
+      "vendor": {
+        "name": "Northwind Studio LLC"
+      },
+      "client": {
+        "name": "Helio Robotics, Inc."
+      },
+      "invoice_number": "INV-2026-00847",
+      "issue_date": "2026-02-18",
+      "due_date": "2026-03-20",
+      "payment_terms": "Net 30",
+      "currency": "USD",
+      "subtotal": 11000,
+      "total": 11000,
+      "line_items_count": 3
+    }
+  },
+  {
+    "filename": "legacy-ugly.pdf",
+    "label": "Trades invoice — 75 days overdue",
+    "badge": "Ugly PDF",
+    "expected_extraction": {
+      "vendor": {
+        "name": "Hartwell & Sons Plumbing Co."
+      },
+      "client": {
+        "name": "Riverside Apartments LLC"
+      },
+      "invoice_number": "4127",
+      "issue_date": "2025-11-15",
+      "due_date": "2025-12-15",
+      "payment_terms": "NET 30",
+      "currency": "USD",
+      "subtotal": 2110.9,
+      "total": 2279.77,
+      "line_items_count": 6
+    }
+  },
+  {
+    "filename": "disputed-partial.pdf",
+    "label": "Consulting — disputed, partial payment",
+    "badge": "Dispute",
+    "expected_extraction": {
+      "vendor": {
+        "name": "Cascade Consulting Group"
+      },
+      "client": {
+        "name": "Meridian Logistics Pty Ltd"
+      },
+      "invoice_number": "CCG-2025-0418",
+      "issue_date": "2025-11-04",
+      "due_date": "2025-12-04",
+      "payment_terms": "Net 30",
+      "currency": "AUD",
+      "subtotal": 23500,
+      "total": 25850,
+      "line_items_count": 4
+    }
+  }
+]

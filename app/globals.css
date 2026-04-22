@@ -1,26 +1,479 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter-tight);
+  --font-mono: var(--font-jetbrains);
+  --font-heading: var(--font-fraunces);
+  --font-display: var(--font-fraunces);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-paper: var(--paper);
+  --color-paper-lift: var(--paper-lift);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-olive: var(--olive);
+  --color-amber-ink: var(--amber-ink);
+  --color-crimson: var(--crimson);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ────────────────────────────────────────────────────────────
+   WARM PAPER LIGHT (default)
+   ──────────────────────────────────────────────────────────── */
+:root {
+  --paper:        #F2ECDC;
+  --paper-lift:   #EDE5CE;
+  --paper-deep:   #E4DAC0;
+  --ink:          #1A1714;
+  --ink-muted:    #7B7264;
+  --line:         #D4C9AD;
+  --line-soft:    #DED3B7;
+  --terracotta:       #B64E2F;
+  --terracotta-soft:  #D5846D;
+  --olive:         #6C7749;
+  --amber-ink:     #B8832E;
+  --crimson:       #8F2A1F;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-lift);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-lift);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-deep);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-deep);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--terracotta);
+  --accent-foreground: #FFF5EC;
+  --destructive: var(--crimson);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--terracotta);
+  --chart-1: var(--olive);
+  --chart-2: var(--amber-ink);
+  --chart-3: var(--terracotta);
+  --chart-4: var(--crimson);
+  --chart-5: var(--ink);
+  --radius: 0.75rem;
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--paper-deep);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line-soft);
+  --sidebar-ring: var(--terracotta);
+}
+
+/* ────────────────────────────────────────────────────────────
+   DEEP INK DARK
+   ──────────────────────────────────────────────────────────── */
+.dark {
+  --paper:        #16130E;
+  --paper-lift:   #1E1A14;
+  --paper-deep:   #26211A;
+  --ink:          #F2ECDC;
+  --ink-muted:    #9E9582;
+  --line:         #3A3328;
+  --line-soft:    #2B2620;
+  --terracotta:       #E8754F;
+  --terracotta-soft:  #BE6343;
+  --olive:         #A6B076;
+  --amber-ink:     #E0A746;
+  --crimson:       #E07357;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-lift);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-lift);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-deep);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-deep);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--terracotta);
+  --accent-foreground: #1B0B04;
+  --destructive: var(--crimson);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--terracotta);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--paper-deep);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line-soft);
+  --sidebar-ring: var(--terracotta);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-feature-settings: "ss01", "cv11", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    background-image:
+      radial-gradient(rgba(26, 23, 20, 0.025) 1px, transparent 1px),
+      radial-gradient(rgba(26, 23, 20, 0.015) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 1px;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(rgba(242, 236, 220, 0.02) 1px, transparent 1px),
+      radial-gradient(rgba(242, 236, 220, 0.012) 1px, transparent 1px);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+    font-feature-settings: "ss01", "ss02";
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: var(--terracotta);
+    color: #FFF5EC;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ────────────────────────────────────────────────────────────
+   MESSAGING PRIMITIVES
+   ──────────────────────────────────────────────────────────── */
+@layer components {
+  /* Postmark-style mono label used for day/tier chips */
+  .postmark {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Outgoing (drafted email) bubble — the thing to be sent */
+  .bubble-out {
+    position: relative;
+    border-radius: 18px 18px 4px 18px;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.04),
+      0 20px 40px -24px rgba(26, 23, 20, 0.45);
+    transition:
+      transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bubble-out:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.04),
+      0 28px 52px -24px rgba(26, 23, 20, 0.55);
+  }
+  .dark .bubble-out {
+    background: var(--paper-deep);
+    color: var(--ink);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.03),
+      0 20px 40px -24px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Incoming (situation/system) bubble — the input/context */
+  .bubble-in {
+    position: relative;
+    border-radius: 18px 18px 18px 4px;
+    background: var(--paper-lift);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    transition:
+      transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 220ms ease;
+  }
+  .bubble-in:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in oklab, var(--ink) 18%, var(--line));
+  }
+
+  /* Future-scheduled bubble (faded/dashed until revealed) */
+  .bubble-scheduled {
+    border-radius: 18px;
+    background: transparent;
+    border: 1.5px dashed var(--line);
+    color: var(--ink-muted);
+    transition: all 0.25s ease;
+  }
+  .bubble-scheduled:hover,
+  .bubble-scheduled[data-open="true"] {
+    border-style: solid;
+    background: var(--paper-lift);
+    color: var(--ink);
+  }
+
+  /* Stitched envelope look for final-notice */
+  .envelope {
+    position: relative;
+    border-radius: 4px;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        var(--crimson) 0 10px,
+        transparent 10px 20px
+      ) no-repeat,
+      var(--paper-lift);
+    background-size: 100% 4px, 100% 100%;
+    background-position: 0 0, 0 0;
+    border: 1px solid var(--line);
+  }
+  .envelope::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px dashed color-mix(in oklab, var(--crimson) 40%, transparent);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  /* Thread gutter divider with centred date pill */
+  .day-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink-muted);
+  }
+  .day-divider::before,
+  .day-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* Staggered reveal */
+  .thread-stagger > * {
+    animation: bubble-in 440ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .thread-stagger > *:nth-child(1)  { animation-delay: 40ms; }
+  .thread-stagger > *:nth-child(2)  { animation-delay: 120ms; }
+  .thread-stagger > *:nth-child(3)  { animation-delay: 200ms; }
+  .thread-stagger > *:nth-child(4)  { animation-delay: 280ms; }
+  .thread-stagger > *:nth-child(5)  { animation-delay: 360ms; }
+  .thread-stagger > *:nth-child(6)  { animation-delay: 440ms; }
+  .thread-stagger > *:nth-child(7)  { animation-delay: 520ms; }
+  .thread-stagger > *:nth-child(8)  { animation-delay: 600ms; }
+  .thread-stagger > *:nth-child(9)  { animation-delay: 680ms; }
+  .thread-stagger > *:nth-child(10) { animation-delay: 760ms; }
+  .thread-stagger > *:nth-child(11) { animation-delay: 840ms; }
+  .thread-stagger > *:nth-child(12) { animation-delay: 920ms; }
+  .thread-stagger > *:nth-child(13) { animation-delay: 1000ms; }
+  .thread-stagger > *:nth-child(14) { animation-delay: 1080ms; }
+
+  @keyframes bubble-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Hero/empty-state reveal — gentler translate-only */
+  .reveal-stagger > * {
+    animation: reveal-up 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .reveal-stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .reveal-stagger > *:nth-child(2) { animation-delay: 80ms; }
+  .reveal-stagger > *:nth-child(3) { animation-delay: 160ms; }
+  .reveal-stagger > *:nth-child(4) { animation-delay: 240ms; }
+  .reveal-stagger > *:nth-child(5) { animation-delay: 320ms; }
+  .reveal-stagger > *:nth-child(6) { animation-delay: 400ms; }
+  @keyframes reveal-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Pop-in for icons (e.g. copy success checkmark) */
+  .pop-in {
+    animation: pop-in 340ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  @keyframes pop-in {
+    0%   { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+    70%  { opacity: 1; transform: scale(1.15) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+
+  /* Soft pulsing glow — used on dropzone while dragging */
+  .pulse-ring {
+    animation: pulse-ring 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse-ring {
+    0%, 100% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--terracotta) 30%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 12px color-mix(in oklab, var(--terracotta) 0%, transparent);
+    }
+  }
+
+  /* Collapse helper — smoothly animate height via grid-template-rows */
+  .collapse-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition:
+      grid-template-rows 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 220ms ease;
+    opacity: 0;
+  }
+  .collapse-grid[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .collapse-grid > .collapse-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* Crossfade swap — used on variant tab content */
+  .fade-swap {
+    animation: fade-swap 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes fade-swap {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* List items — subtle nudge on hover */
+  .list-slide {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .list-slide:hover {
+    transform: translateX(2px);
+  }
+
+  /* Press effect for buttons */
+  .btn-press {
+    transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 160ms ease;
+  }
+  .btn-press:not(:disabled):active {
+    transform: scale(0.96);
+  }
+
+  /* Typing dots */
+  .typing-dots {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.3;
+    animation: typing 1.2s infinite ease-in-out;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typing {
+    0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-2px); }
+  }
+
+  /* Tier glow — applied to the pill next to the bubble */
+  .tier-1 { color: var(--olive); }
+  .tier-2 { color: var(--olive); }
+  .tier-3 { color: var(--amber-ink); }
+  .tier-4 { color: var(--terracotta); }
+  .tier-5 { color: var(--crimson); }
+
+  /* Hairline torn-paper decorative top-edge for sidebar */
+  .torn-edge-right::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+    background-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--line) 12%,
+      var(--line) 88%,
+      transparent 100%
+    );
+  }
+}
+
+/* Scrollbars — subtle, paper-toned */
+@layer utilities {
+  .ledger-scroll::-webkit-scrollbar { width: 10px; }
+  .ledger-scroll::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--ink-muted) 35%, transparent);
+    border-radius: 999px;
+    border: 3px solid var(--paper);
+  }
+  .ledger-scroll::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--ink-muted) 60%, transparent);
+  }
+  .ledger-scroll::-webkit-scrollbar-track { background: transparent; }
 }

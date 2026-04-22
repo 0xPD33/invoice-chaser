@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Invoice Chaser
 
-## Getting Started
+Paste a free-text description of an unpaid-invoice situation. Get back a chase email at the right escalation tier, plus softer/firmer alternatives, a +7 / +14 / +30 day follow-up sequence, and a final-notice template.
 
-First, run the development server:
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
+cp .env.local.example .env.local
+```
+
+Fill in `.env.local`:
+
+- `ANTHROPIC_API_KEY` — required. Get one at https://console.anthropic.com/settings/keys
+- `ANTHROPIC_MODEL` — optional, defaults to `claude-opus-4-7`
+- `NEXT_PUBLIC_SUPABASE_URL` — pre-filled, points at the project
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — required for auth + history; from the Supabase dashboard (Settings → API)
+
+Then run the schema migration. In the Supabase dashboard SQL editor, paste the contents of `supabase/migrations/0001_init.sql` and run it. This creates the `drafts` table with row-level security.
+
+If you want a custom-branded magic-link email, configure the email sender in the Supabase dashboard (Auth → Email Templates). The defaults work out of the box.
+
+```bash
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Anonymous users can generate drafts. Signed-in users get auto-save and a sidebar of past drafts.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## PDF upload
 
-## Learn More
+Drop a PDF invoice into the dropzone on the home page (or click one of the example invoices). The text layer is parsed with `unpdf` and sent to the LLM for structured-field extraction. Scanned/image-only PDFs return a warning — type the situation manually instead.
 
-To learn more about Next.js, take a look at the following resources:
+Example PDFs ship in `public/examples/`. Regenerate them with:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+bun run scripts/generate-example-invoices.tsx
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Test
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+bun test
+```
